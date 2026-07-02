@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="profile-header">
+
+    {% if profile.avatar %}
+        <img
+        src="{{ profile.avatar.url }}"
+        class="avatar">
+    {% else %}
+        <img
+        src="/static/images/default.png"
+        class="avatar">
+    {% endif %}
+
+    <h1>
+        {{ profile.display_name }}
+    </h1>
+
+    <p>
+        @{{ profile.user.username }}
+    </p>
+
+    <p>
+        {{ profile.bio }}
+    </p>
+
+    {% if is_owner %}
+    <a href="/edit-profile/" class="edit-btn">
+        Edit Profile
+    </a>
+    {% endif %}
+
+    <div class="stats">
+
+        <span>
+            Posts:
+            {{ posts_count }}
+        </span>
+
+        <span>
+            Followers:
+            {{ profile.followers_count }}
+        </span>
+
+        <span>
+            Following:
+            {{ profile.following_count }}
+        </span>
+
+    </div>
+
+</div>
+
+
+<div class="profile-posts">
+
+    {% for post in posts %}
+
+        <a href="{% url 'post_detail' post.id %}" class="profile-post">
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}">
+            {% elif post.video %}
+                <video>
+                    <source src="{{ post.video.url }}">
+                </video>
+            {% elif post.audio %}
+                <div class="audio-post">
+                    🎵
+                </div>
+            {% endif %}
+
+        </a>
+
+    {% empty %}
+
+        <p class="no-posts">
+            No posts yet.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

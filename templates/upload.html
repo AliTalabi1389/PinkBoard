@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="upload-box">
+
+<h2>Create Post 🌸</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="title"
+placeholder="Post title..."
+required>
+
+<textarea
+name="caption"
+placeholder="Write caption..."
+></textarea>
+
+<input
+type="text"
+name="tags"
+placeholder="#cat #cute #music">
+
+<input
+type="file"
+name="media"
+id="mediaInput">
+
+<div class="preview-box">
+
+<img id="previewImage" style="display:none; max-width:100%; border-radius:12px;">
+
+<video id="previewVideo" controls style="display:none; width:100%; border-radius:12px;"></video>
+
+<audio id="previewAudio" controls style="display:none; width:100%;"></audio>
+
+</div>
+
+<button type="submit">
+
+Upload
+
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+const input = document.getElementById("mediaInput");
+
+const previewImage = document.getElementById("previewImage");
+const previewVideo = document.getElementById("previewVideo");
+const previewAudio = document.getElementById("previewAudio");
+
+input.onchange = () => {
+
+    const file = input.files[0];
+
+    if (!file) return;
+
+    const fileURL = URL.createObjectURL(file);
+
+    previewImage.style.display = "none";
+    previewVideo.style.display = "none";
+    previewAudio.style.display = "none";
+
+    if (file.type.startsWith("image")) {
+
+        previewImage.src = fileURL;
+        previewImage.style.display = "block";
+
+    }
+
+    else if (file.type.startsWith("video")) {
+
+        previewVideo.src = fileURL;
+        previewVideo.style.display = "block";
+
+    }
+
+    else if (file.type.startsWith("audio")) {
+
+        previewAudio.src = fileURL;
+        previewAudio.style.display = "block";
+
+    }
+
+};
+
+</script>
+
+{% endblock %}

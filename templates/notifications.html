@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Notifications 🔔</h2>
+
+{% for n in notifications %}
+
+<div class="notification">
+
+    <b>{{ n.sender.username }}</b>
+
+    {{ n.message }}
+
+</div>
+
+{% empty %}
+
+<p>No notifications yet.</p>
+
+{% endfor %}
+
+{% endblock %}
+

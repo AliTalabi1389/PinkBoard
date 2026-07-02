@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="gallery">
+
+{% for post in posts %}
+
+<div class="card">
+
+<div class="card-media">
+
+{% if post.post_type == 'image' and post.image %}
+
+<a href="/post/{{ post.id }}/">
+<img src="{{ post.image.url }}" alt="{{ post.title }}">
+</a>
+
+{% endif %}
+
+
+{% if post.post_type == 'video' and post.video %}
+
+<a href="/post/{{ post.id }}/">
+<video class="post-video">
+<source src="{{ post.video.url }}">
+</video>
+</a>
+
+{% endif %}
+
+
+{% if post.post_type == 'audio' and post.audio %}
+
+<div class="audio-wrapper">
+
+<a href="/post/{{ post.id }}/">
+
+{% if post.album_cover %}
+
+<img src="{{ post.album_cover.url }}" class="album-cover">
+
+{% else %}
+
+<div class="audio-icon">
+🎵
+</div>
+
+{% endif %}
+
+</a>
+
+<audio controls class="post-audio">
+<source src="{{ post.audio.url }}">
+</audio>
+
+</div>
+
+{% endif %}
+
+
+{% if post.post_type == 'text' %}
+
+<a href="/post/{{ post.id }}/">
+
+<div class="text-post">
+
+<h3 class="post-title" style="margin-left:20px;">
+{{ post.title }}
+</h3>
+
+</div>
+
+</a>
+
+{% endif %}
+
+</div>
+
+
+<div class="card-content">
+
+{% if post.post_type != 'text' %}
+
+<h3 class="post-title">
+{{ post.title }}
+</h3>
+
+{% endif %}
+
+<div class="actions">
+
+<a href="/like/{{ post.id }}/">
+❤️ {{ post.total_likes }}
+💬 {{ post.total_comments }}
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

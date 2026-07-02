@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="search-page">
+
+    <h1>
+        Search Results
+    </h1>
+
+    {% if query %}
+
+        <p class="search-text">
+            Results for:
+            <strong>{{ query }}</strong>
+        </p>
+
+    {% endif %}
+
+
+
+    <!-- USERS -->
+
+    <div class="search-section">
+
+        <h2>Users</h2>
+
+        {% for user in users %}
+
+            <div class="search-user">
+
+                {% if user.profile.image %}
+                    <img
+                    src="{{ user.profile.image.url }}"
+                    class="search-avatar">
+                {% endif %}
+
+                <a href="/profile/{{ user.username }}/">
+                    {{ user.username }}
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>No users found.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <!-- POSTS -->
+
+    <div class="search-section">
+
+        <h2>Posts</h2>
+
+        <div class="gallery">
+
+            {% for post in posts %}
+
+                <div class="card">
+
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}">
+                    {% endif %}
+
+                    <div class="card-content">
+
+                        <p class="caption">
+                            {{ post.caption }}
+                        </p>
+
+                        <div class="actions">
+
+                            <a href="{% url 'post_detail' post.id %}">
+                                View Post
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p>No posts found.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
